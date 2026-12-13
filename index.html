@@ -416,7 +416,7 @@
                 </div>
             </section>
 
-            <!-- Tool 4: One Random Clip With Chosen Duration -->
+            <!-- Tool 4: Random Montage With Chosen Total Duration -->
             <section class="bubble-card p-6 md:p-10 space-y-6">
                 <div class="flex items-center justify-between flex-wrap gap-4 border-b-4 border-slate-800 pb-5">
                     <div class="flex items-center gap-4">
@@ -425,15 +425,15 @@
                         </div>
                         <div>
                             <h2 class="text-3xl md:text-4xl font-black text-white title-font">
-                                فيديو واحد عشوائي بمدة تختارها 🎲
+                                فيديو واحد من لقطات عشوائية 🎲
                             </h2>
                             <p class="text-slate-400 font-bold text-base md:text-lg mt-1">
-                                اختر عدد الدقائق، وسيُقص مقطع واحد فقط من مكان عشوائي في الفيديو
+                                اختر مدة الفيديو النهائي، وسيتجمع من عدة لقطات من أماكن عشوائية ومدة كل لقطة عشوائية
                             </p>
                         </div>
                     </div>
                     <span class="bg-emerald-950 text-emerald-400 text-base font-black px-5 py-2 rounded-full border-2 border-emerald-900">
-                        One Random Clip
+                        Random Montage
                     </span>
                 </div>
 
@@ -448,7 +448,7 @@
                 <!-- Duration Input -->
                 <div class="space-y-3">
                     <label for="minutes4" class="block text-xl font-black text-slate-200 title-font">
-                        ⏱️ مدة الفيديو المطلوبة (بالدقائق):
+                        ⏱️ مدة الفيديو النهائي المطلوبة (بالدقائق):
                     </label>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <input type="number" id="minutes4" value="5" min="0.1" step="any" inputmode="decimal" placeholder="مثال: 5" class="bubble-input w-full p-5 text-2xl font-black text-white placeholder-slate-500 text-center">
@@ -460,7 +460,27 @@
                         </div>
                     </div>
                     <p class="text-slate-500 font-bold text-sm md:text-base px-2">
-                        تقدر تكتب كسور بعد، مثل 1.5 لدقيقة ونصف. الناتج فيديو واحد فقط بالمدة اللي اخترتها.
+                        تقدر تكتب كسور بعد، مثل 1.5 لدقيقة ونصف. الناتج فيديو واحد فقط بهذه المدة، مكوّن من عدة لقطات عشوائية.
+                    </p>
+                </div>
+
+                <!-- Random Clip Duration Range -->
+                <div class="space-y-3">
+                    <label class="block text-xl font-black text-slate-200 title-font">
+                        🎲 مدة كل لقطة عشوائيًا (بالثواني):
+                    </label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-2">
+                            <label for="minClip4" class="block text-base font-bold text-slate-400 px-2">من (أقل مدة):</label>
+                            <input type="number" id="minClip4" value="5" min="1" step="1" inputmode="numeric" class="bubble-input w-full p-4 text-2xl font-black text-white text-center">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="maxClip4" class="block text-base font-bold text-slate-400 px-2">إلى (أكبر مدة):</label>
+                            <input type="number" id="maxClip4" value="15" min="1" step="1" inputmode="numeric" class="bubble-input w-full p-4 text-2xl font-black text-white text-center">
+                        </div>
+                    </div>
+                    <p class="text-slate-500 font-bold text-sm md:text-base px-2">
+                        مثال: فيديو نهائي 5 دقائق، وكل لقطة فيه مدتها عشوائية بين 5 و15 ثانية ومن مكان عشوائي، لين تكتمل الـ5 دقائق في ملف واحد.
                     </p>
                 </div>
 
@@ -468,7 +488,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
                     <button onclick="generateCommand4()" class="bubble-btn bubble-btn-copy text-2xl font-black py-5 px-8 flex items-center justify-center gap-3">
                         <span class="text-3xl">🎲</span>
-                        <span>توليد أمر الفيديو الواحد</span>
+                        <span>توليد أمر اللقطات العشوائية</span>
                     </button>
 
                     <button onclick="resetForm4()" class="bubble-btn bubble-btn-secondary text-xl font-black py-5 px-6 flex items-center justify-center gap-3">
@@ -487,7 +507,7 @@
                     </div>
 
                     <div id="commandDisplay4" class="bubble-input w-full min-h-[160px] max-h-[260px] p-6 font-mono text-base md:text-lg text-slate-300 overflow-y-auto whitespace-pre-wrap leading-relaxed break-all select-all font-bold">
-                        <span class="text-slate-500 italic">// أدخل الرابط واختر عدد الدقائق أعلاه ثم اضغط "توليد أمر الفيديو الواحد"...</span>
+                        <span class="text-slate-500 italic">// أدخل الرابط واختر عدد الدقائق أعلاه ثم اضغط "توليد أمر اللقطات العشوائية"...</span>
                     </div>
                 </div>
 
@@ -788,7 +808,7 @@
             fullCommand2 = "";
         }
 
-        // Tool 4 Logic: one random clip with a chosen duration in minutes
+        // Tool 4 Logic: one final video made of random clips with random durations
         function setMinutes4(minutes) {
             document.getElementById('minutes4').value = minutes;
         }
@@ -797,6 +817,8 @@
             const rawUrl = document.getElementById('videoUrl4').value.trim();
             const display = document.getElementById('commandDisplay4');
             const minutes = parseFloat(document.getElementById('minutes4').value);
+            const minClip = parseInt(document.getElementById('minClip4').value, 10);
+            const maxClip = parseInt(document.getElementById('maxClip4').value, 10);
 
             if (!rawUrl) {
                 display.innerHTML = '<span class="text-rose-400 font-black">// ⚠️ يرجى إدخال رابط الفيديو أولاً في الصندوق أعلاه!</span>';
@@ -810,11 +832,17 @@
                 return;
             }
 
-            const clipSeconds = Math.max(1, Math.round(minutes * 60));
+            if (!isFinite(minClip) || !isFinite(maxClip) || minClip < 1 || maxClip < minClip) {
+                display.innerHTML = '<span class="text-rose-400 font-black">// ⚠️ تأكد أن مدة كل لقطة صحيحة: الأقل 1 ثانية على الأقل، والأكبر لا يقل عن الأقل!</span>';
+                fullCommand4 = "";
+                return;
+            }
+
+            const totalSeconds = Math.max(1, Math.round(minutes * 60));
             const minutesLabel = String(minutes).replace(/\.0+$/, '');
             const cleanUrl = rawUrl.replace(/^['"]|['"]$/g, '');
             const prefix = `cd "/storage/emulated/0/Download/MEGA Downloads" && LOCAL_URL='`;
-            const suffix = `' && CLIP_SECONDS=${clipSeconds} && DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOCAL_URL") && echo "Video duration: \${DURATION}s | Requested clip: \${CLIP_SECONDS}s (${minutesLabel} min)" && if [ -z "$DURATION" ]; then echo "⚠️ تعذر قراءة مدة الفيديو، تأكد من الرابط"; elif [ "$(awk -v d="$DURATION" -v c="$CLIP_SECONDS" 'BEGIN{print (d>=c)?1:0}')" -eq 1 ]; then MAXSTART=$(awk -v d="$DURATION" -v c="$CLIP_SECONDS" 'BEGIN{printf "%d", d-c}'); START=$(awk -v m="$MAXSTART" 'BEGIN{srand(); printf "%d", rand()*(m+1)}'); OUT="Clip_Random_${minutesLabel}min.mp4"; echo "Random clip → start \${START}s (Duration: \${CLIP_SECONDS}s)"; ffmpeg -y -ss "$START" -i "$LOCAL_URL" -t "$CLIP_SECONDS" -c copy -avoid_negative_ts make_zero -movflags +faststart -metadata creation_time="2026-05-28 07:22:00" "$OUT" && touch "$OUT" && am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(pwd)/$OUT" && echo "✅ Done: $OUT"; else echo "⚠️ مدة الفيديو الأصلي أقصر من ${minutesLabel} دقيقة، اختر مدة أصغر"; fi`;
+            const suffix = `' && TOTAL_SECONDS=${totalSeconds} && MIN_CLIP=${minClip} && MAX_CLIP=${maxClip} && DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOCAL_URL") && echo "Video duration: \${DURATION}s | Final video: \${TOTAL_SECONDS}s (${minutesLabel} min) | Each clip: \${MIN_CLIP}-\${MAX_CLIP}s random" && if [ -z "$DURATION" ]; then echo "⚠️ تعذر قراءة مدة الفيديو، تأكد من الرابط"; else SRC_INT=$(awk -v d="$DURATION" 'BEGIN{printf "%d", d}'); if [ "$SRC_INT" -lt 1 ]; then echo "⚠️ مدة الفيديو الأصلي قصيرة جدًا"; else TMPDIR_WORK=$(mktemp -d); LIST="$TMPDIR_WORK/list.txt"; : > "$LIST"; REMAINING=$TOTAL_SECONDS; i=1; while [ "$REMAINING" -gt 0 ]; do CLIP=$((MIN_CLIP + RANDOM % (MAX_CLIP - MIN_CLIP + 1))); [ "$CLIP" -gt "$REMAINING" ] && CLIP=$REMAINING; [ "$CLIP" -gt "$SRC_INT" ] && CLIP=$SRC_INT; MAXSTART=$((SRC_INT - CLIP)); START=$(( (RANDOM * 32768 + RANDOM) % (MAXSTART + 1) )); SEG="$TMPDIR_WORK/seg_$(printf '%03d' "$i").mp4"; echo "Clip $i → start \${START}s, duration \${CLIP}s (remaining \${REMAINING}s)"; ffmpeg -y -v error -ss "$START" -i "$LOCAL_URL" -t "$CLIP" -c copy -avoid_negative_ts make_zero "$SEG" || break; printf "file '%s'\\n" "$SEG" >> "$LIST"; REMAINING=$((REMAINING - CLIP)); i=$((i + 1)); done; if [ "$REMAINING" -ne 0 ]; then echo "⚠️ توقف القص قبل اكتمال المدة، تأكد من الرابط والاتصال"; else OUT="Random_Montage_${minutesLabel}min.mp4"; ffmpeg -y -v error -f concat -safe 0 -i "$LIST" -c copy -movflags +faststart -metadata creation_time="2026-05-28 07:22:00" "$OUT" && touch "$OUT" && am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(pwd)/$OUT" && echo "✅ Done: $OUT (\${TOTAL_SECONDS}s from $((i - 1)) random clips)"; fi; rm -rf "$TMPDIR_WORK"; fi; fi`;
 
             fullCommand4 = prefix + cleanUrl + suffix;
             display.innerHTML = `${escapeHtml(prefix)}<span class="url-highlight">${escapeHtml(cleanUrl)}</span>${escapeHtml(suffix)}`;
@@ -823,7 +851,9 @@
         function resetForm4() {
             document.getElementById('videoUrl4').value = '';
             document.getElementById('minutes4').value = '5';
-            document.getElementById('commandDisplay4').innerHTML = '<span class="text-slate-500 italic">// أدخل الرابط واختر عدد الدقائق أعلاه ثم اضغط "توليد أمر الفيديو الواحد"...</span>';
+            document.getElementById('minClip4').value = '5';
+            document.getElementById('maxClip4').value = '15';
+            document.getElementById('commandDisplay4').innerHTML = '<span class="text-slate-500 italic">// أدخل الرابط واختر عدد الدقائق أعلاه ثم اضغط "توليد أمر اللقطات العشوائية"...</span>';
             fullCommand4 = "";
         }
 
