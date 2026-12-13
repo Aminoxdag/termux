@@ -416,6 +416,90 @@
                 </div>
             </section>
 
+            <!-- Tool 4: One Random Clip With Chosen Duration -->
+            <section class="bubble-card p-6 md:p-10 space-y-6">
+                <div class="flex items-center justify-between flex-wrap gap-4 border-b-4 border-slate-800 pb-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-emerald-600 border-4 border-slate-900 flex items-center justify-center text-3xl shadow-md text-white font-black">
+                            4
+                        </div>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-black text-white title-font">
+                                فيديو واحد عشوائي بمدة تختارها 🎲
+                            </h2>
+                            <p class="text-slate-400 font-bold text-base md:text-lg mt-1">
+                                اختر عدد الدقائق، وسيُقص مقطع واحد فقط من مكان عشوائي في الفيديو
+                            </p>
+                        </div>
+                    </div>
+                    <span class="bg-emerald-950 text-emerald-400 text-base font-black px-5 py-2 rounded-full border-2 border-emerald-900">
+                        One Random Clip
+                    </span>
+                </div>
+
+                <!-- URL Input -->
+                <div class="space-y-3">
+                    <label for="videoUrl4" class="block text-xl font-black text-slate-200 title-font">
+                        📌 أدخل رابط الفيديو المباشر (URL):
+                    </label>
+                    <textarea id="videoUrl4" rows="3" placeholder="الصق الرابط المباشر هنا..." class="bubble-input w-full p-5 text-lg md:text-xl font-bold text-white placeholder-slate-500 font-mono resize-none"></textarea>
+                </div>
+
+                <!-- Duration Input -->
+                <div class="space-y-3">
+                    <label for="minutes4" class="block text-xl font-black text-slate-200 title-font">
+                        ⏱️ مدة الفيديو المطلوبة (بالدقائق):
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="number" id="minutes4" value="5" min="0.1" step="any" inputmode="decimal" placeholder="مثال: 5" class="bubble-input w-full p-5 text-2xl font-black text-white placeholder-slate-500 text-center">
+                        <div class="flex gap-2 justify-center shrink-0">
+                            <button type="button" onclick="setMinutes4(1)" class="bubble-btn bubble-btn-accent text-lg font-black py-3 px-5">1 د</button>
+                            <button type="button" onclick="setMinutes4(3)" class="bubble-btn bubble-btn-accent text-lg font-black py-3 px-5">3 د</button>
+                            <button type="button" onclick="setMinutes4(5)" class="bubble-btn bubble-btn-accent text-lg font-black py-3 px-5">5 د</button>
+                            <button type="button" onclick="setMinutes4(10)" class="bubble-btn bubble-btn-accent text-lg font-black py-3 px-5">10 د</button>
+                        </div>
+                    </div>
+                    <p class="text-slate-500 font-bold text-sm md:text-base px-2">
+                        تقدر تكتب كسور بعد، مثل 1.5 لدقيقة ونصف. الناتج فيديو واحد فقط بالمدة اللي اخترتها.
+                    </p>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                    <button onclick="generateCommand4()" class="bubble-btn bubble-btn-copy text-2xl font-black py-5 px-8 flex items-center justify-center gap-3">
+                        <span class="text-3xl">🎲</span>
+                        <span>توليد أمر الفيديو الواحد</span>
+                    </button>
+
+                    <button onclick="resetForm4()" class="bubble-btn bubble-btn-secondary text-xl font-black py-5 px-6 flex items-center justify-center gap-3">
+                        <span class="text-2xl">🧹</span>
+                        <span>مسح المدخلات</span>
+                    </button>
+                </div>
+
+                <!-- Command Display Box -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex justify-between items-center px-2">
+                        <span class="text-xl font-black text-slate-200 title-font">📝 الأمر الناتج لـ Termux:</span>
+                        <span id="toast4" class="text-base text-emerald-400 font-black bg-emerald-950 px-4 py-1.5 rounded-full border-2 border-emerald-800 opacity-0 transition-opacity duration-300">
+                            ✓ تم النسخ بنجاح!
+                        </span>
+                    </div>
+
+                    <div id="commandDisplay4" class="bubble-input w-full min-h-[160px] max-h-[260px] p-6 font-mono text-base md:text-lg text-slate-300 overflow-y-auto whitespace-pre-wrap leading-relaxed break-all select-all font-bold">
+                        <span class="text-slate-500 italic">// أدخل الرابط واختر عدد الدقائق أعلاه ثم اضغط "توليد أمر الفيديو الواحد"...</span>
+                    </div>
+                </div>
+
+                <!-- Copy Button -->
+                <div class="pt-2">
+                    <button onclick="copyToClipboard(fullCommand4, 'commandDisplay4', 'toast4')" class="bubble-btn bubble-btn-copy w-full text-2xl md:text-3xl font-black py-6 px-8 flex items-center justify-center gap-4">
+                        <span class="text-4xl">📋</span>
+                        <span>نسخ الأمر بالكامل</span>
+                    </button>
+                </div>
+            </section>
+
         </main>
 
         <!-- Footer -->
@@ -429,6 +513,7 @@
         let fullCommand1 = "";
         let fullCommand2 = "";
         let fullCommand3 = "";
+        let fullCommand4 = "";
         let currentFileName = "";
 
         let clipRowCount = 0;
@@ -701,6 +786,45 @@
             document.getElementById('commandDisplay2').innerHTML = '<span class="text-slate-500 italic">// اختر الفيديو أو أدخل اسمه أعلاه ثم اضغط "توليد أمر الفيديو المحلي"...</span>';
             currentFileName = "";
             fullCommand2 = "";
+        }
+
+        // Tool 4 Logic: one random clip with a chosen duration in minutes
+        function setMinutes4(minutes) {
+            document.getElementById('minutes4').value = minutes;
+        }
+
+        function generateCommand4() {
+            const rawUrl = document.getElementById('videoUrl4').value.trim();
+            const display = document.getElementById('commandDisplay4');
+            const minutes = parseFloat(document.getElementById('minutes4').value);
+
+            if (!rawUrl) {
+                display.innerHTML = '<span class="text-rose-400 font-black">// ⚠️ يرجى إدخال رابط الفيديو أولاً في الصندوق أعلاه!</span>';
+                fullCommand4 = "";
+                return;
+            }
+
+            if (!isFinite(minutes) || minutes <= 0) {
+                display.innerHTML = '<span class="text-rose-400 font-black">// ⚠️ يرجى إدخال عدد دقائق صحيح أكبر من صفر!</span>';
+                fullCommand4 = "";
+                return;
+            }
+
+            const clipSeconds = Math.max(1, Math.round(minutes * 60));
+            const minutesLabel = String(minutes).replace(/\.0+$/, '');
+            const cleanUrl = rawUrl.replace(/^['"]|['"]$/g, '');
+            const prefix = `cd "/storage/emulated/0/Download/MEGA Downloads" && LOCAL_URL='`;
+            const suffix = `' && CLIP_SECONDS=${clipSeconds} && DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOCAL_URL") && echo "Video duration: \${DURATION}s | Requested clip: \${CLIP_SECONDS}s (${minutesLabel} min)" && if [ -z "$DURATION" ]; then echo "⚠️ تعذر قراءة مدة الفيديو، تأكد من الرابط"; elif [ "$(awk -v d="$DURATION" -v c="$CLIP_SECONDS" 'BEGIN{print (d>=c)?1:0}')" -eq 1 ]; then MAXSTART=$(awk -v d="$DURATION" -v c="$CLIP_SECONDS" 'BEGIN{printf "%d", d-c}'); START=$(awk -v m="$MAXSTART" 'BEGIN{srand(); printf "%d", rand()*(m+1)}'); OUT="Clip_Random_${minutesLabel}min.mp4"; echo "Random clip → start \${START}s (Duration: \${CLIP_SECONDS}s)"; ffmpeg -y -ss "$START" -i "$LOCAL_URL" -t "$CLIP_SECONDS" -c copy -avoid_negative_ts make_zero -movflags +faststart -metadata creation_time="2026-05-28 07:22:00" "$OUT" && touch "$OUT" && am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(pwd)/$OUT" && echo "✅ Done: $OUT"; else echo "⚠️ مدة الفيديو الأصلي أقصر من ${minutesLabel} دقيقة، اختر مدة أصغر"; fi`;
+
+            fullCommand4 = prefix + cleanUrl + suffix;
+            display.innerHTML = `${escapeHtml(prefix)}<span class="url-highlight">${escapeHtml(cleanUrl)}</span>${escapeHtml(suffix)}`;
+        }
+
+        function resetForm4() {
+            document.getElementById('videoUrl4').value = '';
+            document.getElementById('minutes4').value = '5';
+            document.getElementById('commandDisplay4').innerHTML = '<span class="text-slate-500 italic">// أدخل الرابط واختر عدد الدقائق أعلاه ثم اضغط "توليد أمر الفيديو الواحد"...</span>';
+            fullCommand4 = "";
         }
 
         // Shared Copy Helper
