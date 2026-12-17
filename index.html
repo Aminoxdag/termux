@@ -181,10 +181,10 @@
                         </div>
                         <div>
                             <h2 class="text-3xl md:text-4xl font-black text-white title-font">
-                                تقطيع 5 لقطات عبر رابط مباشر (URL)
+                                تقطيع 5 لقطات عبر رابط مباشر أو أكثر (URL)
                             </h2>
                             <p class="text-slate-400 font-bold text-base md:text-lg mt-1">
-                                تقطيع فيديو أونلاين مباشرة عبر الرابط دون تحميله أولاً
+                                أضف رابطًا واحدًا أو أكثر بزرار الزائد، ويولّد أمرًا واحدًا يقطع 5 لقطات من كل رابط بالترتيب دون تحميله أولاً
                             </p>
                         </div>
                     </div>
@@ -193,11 +193,29 @@
                     </span>
                 </div>
 
-                <div class="space-y-3">
-                    <label for="videoUrl1" class="block text-xl font-black text-slate-200 title-font">
-                        📌 أدخل رابط الفيديو المباشر:
-                    </label>
-                    <textarea id="videoUrl1" rows="3" placeholder="الصق الرابط المباشر هنا..." class="bubble-input w-full p-5 text-lg md:text-xl font-bold text-white placeholder-slate-500 font-mono resize-none"></textarea>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <label class="block text-xl font-black text-slate-200 title-font">
+                            📌 روابط الفيديو المباشرة:
+                        </label>
+                        <span id="videoUrlCount1" class="bg-pink-950 text-pink-400 text-base font-black px-4 py-1.5 rounded-full border-2 border-pink-900">عدد الروابط: 1</span>
+                    </div>
+
+                    <div id="videoUrlRows1" class="space-y-3">
+                        <div class="video-url-row space-y-3 bg-[#182130] p-4 rounded-3xl border-2 border-slate-800">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="video-url-badge bg-pink-600 text-white font-black px-4 py-1.5 rounded-full text-base title-font">رابط #1</span>
+                                <button type="button" onclick="removeVideoUrlRow1(this)" style="display:none" class="delete-video-url-btn text-rose-400 hover:text-rose-200 bg-rose-950/60 hover:bg-rose-900 py-2 px-4 rounded-2xl border-2 border-rose-900 transition-colors font-black items-center justify-center shrink-0">❌ حذف</button>
+                            </div>
+                            <textarea id="videoUrl1" rows="2" dir="ltr" placeholder="https://example.com/video.mp4" class="video-url1-input bubble-input w-full p-5 text-base md:text-lg font-bold text-white placeholder-slate-500 font-mono resize-none text-left"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addVideoUrlRow1()" class="bubble-btn bubble-btn-accent w-full text-xl md:text-2xl font-black py-4 px-6 flex items-center justify-center gap-3">
+                        <span class="text-3xl leading-none">➕</span>
+                        <span>إضافة رابط آخر</span>
+                    </button>
+                    <p class="text-slate-400 font-bold text-base">اضغط الزائد وأضف عدد الروابط اللي تبغاه. كل رابط ينتج 5 لقطات، وإذا تعذّرت قراءة رابط يتخطاه الأمر ويكمل الباقي. مع أكثر من رابط تُسمّى الملفات مثل <span dir="ltr" class="font-mono text-slate-200">Clip_1_1_60s.mp4</span> و<span dir="ltr" class="font-mono text-slate-200">Clip_2_1_60s.mp4</span> عشان ما تنكتب فوق بعضها.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
@@ -221,7 +239,7 @@
                     </div>
 
                     <div id="commandDisplay1" class="bubble-input w-full min-h-[160px] max-h-[260px] p-6 font-mono text-base md:text-lg text-slate-300 overflow-y-auto whitespace-pre-wrap leading-relaxed break-all select-all font-bold">
-                        <span class="text-slate-500 italic">// أدخل الرابط أعلاه ثم اضغط "توليد الأمر"...</span>
+                        <span class="text-slate-500 italic">// أدخل رابطًا واحدًا أو أكثر أعلاه ثم اضغط "توليد الأمر"...</span>
                     </div>
                 </div>
 
@@ -727,30 +745,77 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             addClipRow("00:01:40", "00:02:10");
+            updateVideoUrlLabels1();
         });
 
-        // Tool 1 Logic
-        function generateCommand1() {
-            const rawUrl = document.getElementById('videoUrl1').value.trim();
-            const display = document.getElementById('commandDisplay1');
+        // Tool 1 Logic (one or many direct URLs)
+        let videoUrlRowCount1 = 1;
 
-            if (!rawUrl) {
-                display.innerHTML = '<span class="text-rose-400 font-black">// ⚠️ يرجى إدخال رابط الفيديو أولاً في الصندوق أعلاه!</span>';
+        function addVideoUrlRow1(focusInput = true) {
+            videoUrlRowCount1++;
+            const container = document.getElementById('videoUrlRows1');
+            const rowDiv = document.createElement('div');
+            rowDiv.className = "video-url-row space-y-3 bg-[#182130] p-4 rounded-3xl border-2 border-slate-800";
+            rowDiv.innerHTML = `
+                <div class="flex items-center justify-between gap-3">
+                    <span class="video-url-badge bg-pink-600 text-white font-black px-4 py-1.5 rounded-full text-base title-font">رابط</span>
+                    <button type="button" onclick="removeVideoUrlRow1(this)" class="delete-video-url-btn text-rose-400 hover:text-rose-200 bg-rose-950/60 hover:bg-rose-900 py-2 px-4 rounded-2xl border-2 border-rose-900 transition-colors font-black items-center justify-center shrink-0">❌ حذف</button>
+                </div>
+                <textarea id="${videoUrlRowCount1 === 1 ? 'videoUrl1' : 'videoUrl1_' + videoUrlRowCount1}" rows="2" dir="ltr" placeholder="https://example.com/video.mp4" class="video-url1-input bubble-input w-full p-5 text-base md:text-lg font-bold text-white placeholder-slate-500 font-mono resize-none text-left"></textarea>
+            `;
+            container.appendChild(rowDiv);
+            updateVideoUrlLabels1();
+            if (focusInput) rowDiv.querySelector('.video-url1-input').focus();
+        }
+
+        function removeVideoUrlRow1(button) {
+            const rows = document.querySelectorAll('#videoUrlRows1 .video-url-row');
+            if (rows.length <= 1) return;
+            button.closest('.video-url-row').remove();
+            updateVideoUrlLabels1();
+        }
+
+        function updateVideoUrlLabels1() {
+            const rows = document.querySelectorAll('#videoUrlRows1 .video-url-row');
+            rows.forEach((row, index) => {
+                const badge = row.querySelector('.video-url-badge');
+                if (badge) badge.textContent = `رابط #${index + 1}`;
+                const deleteBtn = row.querySelector('.delete-video-url-btn');
+                if (deleteBtn) deleteBtn.style.display = rows.length === 1 ? 'none' : 'flex';
+            });
+            const count = document.getElementById('videoUrlCount1');
+            if (count) count.textContent = `عدد الروابط: ${rows.length}`;
+        }
+
+        function shellSingleQuote1(value) {
+            return `'${value.replace(/'/g, `'\\''`)}'`;
+        }
+
+        function generateCommand1() {
+            const display = document.getElementById('commandDisplay1');
+            const urls = Array.from(document.querySelectorAll('.video-url1-input'))
+                .map(input => input.value.trim().replace(/^['"]|['"]$/g, ''))
+                .filter(Boolean);
+
+            if (urls.length === 0) {
+                display.innerHTML = '<span class="text-rose-400 font-black">// ⚠️ يرجى إدخال رابط فيديو واحد على الأقل في الصناديق أعلاه!</span>';
                 fullCommand1 = "";
                 return;
             }
 
-            const cleanUrl = rawUrl.replace(/^['"]|['"]$/g, '');
-            const prefix = `cd "/storage/emulated/0/Download/MEGA Downloads" && LOCAL_URL='`;
-            const suffix = `' && DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOCAL_URL") && echo "Video duration: \${DURATION}s" && RANGES=("0 0.20" "0.30 0.45" "0.45 0.60" "0.60 0.80" "0.80 0.95") && i=1 && for RANGE in "\${RANGES[@]}"; do set -- $RANGE; MIN=$(awk -v d="$DURATION" -v p="$1" 'BEGIN{printf "%.0f",d*p}'); MAX=$(awk -v d="$DURATION" -v p="$2" 'BEGIN{printf "%.0f",d*p}'); MAXSTART=$(awk -v d="$DURATION" 'BEGIN{printf "%.0f",d-60}'); [ "$MAX" -gt "$MAXSTART" ] && MAX="$MAXSTART"; [ "$MIN" -gt "$MAX" ] && MIN="$MAX"; START=$((MIN + RANDOM % (MAX-MIN+1))); OUT="Clip_\${i}_60s.mp4"; echo "Clip $i → \${START}s"; ffmpeg -y -ss "$START" -i "$LOCAL_URL" -t 60 -c copy -avoid_negative_ts make_zero -movflags +faststart -metadata creation_time="2026-05-28 07:22:00" "$OUT" && touch "$OUT" && am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(pwd)/$OUT"; i=$((i+1)); done`;
+            const prefix = `cd "/storage/emulated/0/Download/MEGA Downloads" && URLS=(`;
+            const urlsShell = urls.map(shellSingleQuote1).join(' ');
+            const suffix = `) && v=1 && for LOCAL_URL in "\${URLS[@]}"; do echo "=== Video $v/${urls.length} ==="; DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOCAL_URL"); if [ -z "$DURATION" ]; then echo "⚠️ تعذر قراءة مدة الفيديو $v، تم تخطيه — تأكد من الرابط"; else echo "Video $v duration: \${DURATION}s"; RANGES=("0 0.20" "0.30 0.45" "0.45 0.60" "0.60 0.80" "0.80 0.95"); i=1; for RANGE in "\${RANGES[@]}"; do set -- $RANGE; MIN=$(awk -v d="$DURATION" -v p="$1" 'BEGIN{printf "%.0f",d*p}'); MAX=$(awk -v d="$DURATION" -v p="$2" 'BEGIN{printf "%.0f",d*p}'); MAXSTART=$(awk -v d="$DURATION" 'BEGIN{printf "%.0f",d-60}'); [ "$MAX" -gt "$MAXSTART" ] && MAX="$MAXSTART"; [ "$MIN" -gt "$MAX" ] && MIN="$MAX"; START=$((MIN + RANDOM % (MAX-MIN+1))); if [ "\${#URLS[@]}" -eq 1 ]; then OUT="Clip_\${i}_60s.mp4"; else OUT="Clip_\${v}_\${i}_60s.mp4"; fi; echo "Video $v - Clip $i → \${START}s → $OUT"; ffmpeg -y -ss "$START" -i "$LOCAL_URL" -t 60 -c copy -avoid_negative_ts make_zero -movflags +faststart -metadata creation_time="2026-05-28 07:22:00" "$OUT" && touch "$OUT" && am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(pwd)/$OUT"; i=$((i+1)); done; fi; v=$((v+1)); done; echo "✅ Done: ${urls.length} video(s), 5 clips each"`;
 
-            fullCommand1 = prefix + cleanUrl + suffix;
-            display.innerHTML = `${escapeHtml(prefix)}<span class="url-highlight">${escapeHtml(cleanUrl)}</span>${escapeHtml(suffix)}`;
+            fullCommand1 = prefix + urlsShell + suffix;
+            display.innerHTML = `${escapeHtml(prefix)}${urls.map(url => `<span class="url-highlight">${escapeHtml(shellSingleQuote1(url))}</span>`).join(' ')}${escapeHtml(suffix)}`;
         }
 
         function resetForm1() {
-            document.getElementById('videoUrl1').value = '';
-            document.getElementById('commandDisplay1').innerHTML = '<span class="text-slate-500 italic">// أدخل الرابط أعلاه ثم اضغط "توليد الأمر"...</span>';
+            document.getElementById('videoUrlRows1').innerHTML = '';
+            videoUrlRowCount1 = 0;
+            addVideoUrlRow1(false);
+            document.getElementById('commandDisplay1').innerHTML = '<span class="text-slate-500 italic">// أدخل رابطًا واحدًا أو أكثر أعلاه ثم اضغط "توليد الأمر"...</span>';
             fullCommand1 = "";
         }
 
